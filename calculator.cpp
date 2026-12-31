@@ -6,13 +6,13 @@ int main()
     float a, b;
     int i;
     unsigned long long fact = 1;
-    char op[4];
+    char op[5];
 
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan): ");
-    scanf("%3s", op);
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin): ");
+    scanf("%4s", op);
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
     {
@@ -53,6 +53,13 @@ int main()
             printf("Tangent is undefined at this angle!");
         else
             printf("Tangent = %.2f", tan(a * 3.14159265358979323846 / 180));
+    }
+    else if(op[0] == 'a' && op[1] == 's' && op[2] == 'i' && op[3] == 'n' && op[4] == '\0')
+    {
+        if(a >= -1 && a <= 1)
+            printf("Inverse Sine = %.2f degrees", asin(a) * 180 / 3.14159265358979323846);
+        else
+            printf("Inverse sine input must be between -1 and 1!");
     }
     else if(op[0] == 'f' && op[1] == '\0')
     {
