@@ -1,153 +1,235 @@
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
 
-int main()
+#define PI      3.14159265358979323846
+#define EPSILON 1e-6
+
+/* -------------------- Helper Functions -------------------- */
+
+double to_radians(double degrees)
 {
-    float a, b;
-    int i;
+    return degrees * (PI / 180.0);
+}
+
+double to_degrees(double radians)
+{
+    return radians * (180.0 / PI);
+}
+
+unsigned long long factorial(int n)
+{
     unsigned long long fact = 1;
-    char op[5];
+    for (int i = 1; i <= n; i++)
+        fact *= i;
+    return fact;
+}
 
-    printf("Enter first number: ");
-    scanf("%f", &a);
+void print_result(const char *label, double value, const char *unit)
+{
+    printf("\n  +------------------------------------------+\n");
+    if (unit && unit[0] != '\0')
+        printf("  |  %-17s : %13.2f %-5s |\n", label, value, unit);
+    else
+        printf("  |  %-17s : %19.2f |\n", label, value);
+    printf("  +------------------------------------------+\n");
+}
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos, atan, m): ");
-    scanf("%4s", op);
+void print_error(const char *message)
+{
+    printf("\n  [!] Error: %s\n\n", message);
+}
 
-    if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
+void print_menu(void)
+{
+    printf("\n");
+    printf("  +==========================================+\n");
+    printf("  |           SCIENTIFIC CALCULATOR          |\n");
+    printf("  +==========================================+\n");
+    printf("  |  BASIC OPERATIONS (2 numbers)            |\n");
+    printf("  |    +    Addition       -    Subtraction  |\n");
+    printf("  |    *    Multiply       /    Division     |\n");
+    printf("  |    %%    Percentage     m    Remainder    |\n");
+    printf("  |    p    Power (a^b)                      |\n");
+    printf("  +------------------------------------------+\n");
+    printf("  |  POWERS, ROOTS & LOGS (1 number)         |\n");
+    printf("  |    s    Square         c    Cube         |\n");
+    printf("  |    sr   Square Root    cr   Cube Root    |\n");
+    printf("  |    ln   Natural Log    log  Log Base 10  |\n");
+    printf("  |    f    Factorial      a    Absolute     |\n");
+    printf("  +------------------------------------------+\n");
+    printf("  |  TRIGONOMETRY - Degrees (1 number)       |\n");
+    printf("  |    sin  Sine           asin Inv. Sine    |\n");
+    printf("  |    cos  Cosine         acos Inv. Cosine  |\n");
+    printf("  |    tan  Tangent        atan Inv. Tangent |\n");
+    printf("  +==========================================+\n\n");
+}
+
+/* -------------------- Operation Logic -------------------- */
+
+int is_binary_op(const char *op)
+{
+    return strcmp(op, "+") == 0 || strcmp(op, "-") == 0 ||
+           strcmp(op, "*") == 0 || strcmp(op, "/") == 0 ||
+           strcmp(op, "%") == 0 || strcmp(op, "m") == 0 ||
+           strcmp(op, "p") == 0;
+}
+
+/* Returns 1 if op was handled as a unary operation, 0 otherwise */
+int calculate_unary(const char *op, double a)
+{
+    if (strcmp(op, "sr") == 0)
     {
-        if(a >= 0)
-            printf("Square Root = %.2f", sqrt(a));
+        if (a >= 0) print_result("Square Root", sqrt(a), "");
+        else        print_error("Cannot calculate square root of a negative number.");
+    }
+    else if (strcmp(op, "cr") == 0)
+    {
+        print_result("Cube Root", cbrt(a), "");
+    }
+    else if (strcmp(op, "ln") == 0)
+    {
+        if (a > 0)  print_result("Natural Log", log(a), "");
+        else        print_error("Natural logarithm is only defined for positive numbers.");
+    }
+    else if (strcmp(op, "log") == 0)
+    {
+        if (a > 0)  print_result("Log Base 10", log10(a), "");
+        else        print_error("Logarithm is only defined for positive numbers.");
+    }
+    else if (strcmp(op, "sin") == 0)
+    {
+        print_result("Sine", sin(to_radians(a)), "");
+    }
+    else if (strcmp(op, "cos") == 0)
+    {
+        print_result("Cosine", cos(to_radians(a)), "");
+    }
+    else if (strcmp(op, "tan") == 0)
+    {
+        double rad = to_radians(a);
+        if (fabs(cos(rad)) < EPSILON)
+            print_error("Tangent is undefined at this angle.");
         else
-            printf("Cannot calculate square root of a negative number!");
+            print_result("Tangent", tan(rad), "");
     }
-    else if(op[0] == 'c' && op[1] == 'r' && op[2] == '\0')
+    else if (strcmp(op, "asin") == 0)
     {
-        printf("Cube Root = %.2f", cbrt(a));
+        if (a >= -1 && a <= 1) print_result("Inverse Sine", to_degrees(asin(a)), "deg");
+        else                   print_error("Inverse sine input must be between -1 and 1.");
     }
-    else if(op[0] == 'l' && op[1] == 'n' && op[2] == '\0')
+    else if (strcmp(op, "acos") == 0)
     {
-        if(a > 0)
-            printf("Natural Logarithm = %.2f", log(a));
-        else
-            printf("Natural logarithm is only defined for positive numbers!");
+        if (a >= -1 && a <= 1) print_result("Inverse Cosine", to_degrees(acos(a)), "deg");
+        else                   print_error("Inverse cosine input must be between -1 and 1.");
     }
-    else if(op[0] == 'l' && op[1] == 'o' && op[2] == 'g' && op[3] == '\0')
+    else if (strcmp(op, "atan") == 0)
     {
-        if(a > 0)
-            printf("Logarithm Base 10 = %.2f", log10(a));
-        else
-            printf("Logarithm is only defined for positive numbers!");
+        print_result("Inverse Tangent", to_degrees(atan(a)), "deg");
     }
-    else if(op[0] == 's' && op[1] == 'i' && op[2] == 'n' && op[3] == '\0')
+    else if (strcmp(op, "f") == 0)
     {
-        printf("Sine = %.2f", sin(a * 3.14159265358979323846 / 180));
-    }
-    else if(op[0] == 'c' && op[1] == 'o' && op[2] == 's' && op[3] == '\0')
-    {
-        printf("Cosine = %.2f", cos(a * 3.14159265358979323846 / 180));
-    }
-    else if(op[0] == 't' && op[1] == 'a' && op[2] == 'n' && op[3] == '\0')
-    {
-        if(fabs(cos(a * 3.14159265358979323846 / 180)) < 0.000001)
-            printf("Tangent is undefined at this angle!");
-        else
-            printf("Tangent = %.2f", tan(a * 3.14159265358979323846 / 180));
-    }
-    else if(op[0] == 'a' && op[1] == 's' && op[2] == 'i' && op[3] == 'n' && op[4] == '\0')
-    {
-        if(a >= -1 && a <= 1)
-            printf("Inverse Sine = %.2f degrees", asin(a) * 180 / 3.14159265358979323846);
-        else
-            printf("Inverse sine input must be between -1 and 1!");
-    }
-    else if(op[0] == 'a' && op[1] == 'c' && op[2] == 'o' && op[3] == 's' && op[4] == '\0')
-    {
-        if(a >= -1 && a <= 1)
-            printf("Inverse Cosine = %.2f degrees", acos(a) * 180 / 3.14159265358979323846);
-        else
-            printf("Inverse cosine input must be between -1 and 1!");
-    }
-    else if(op[0] == 'a' && op[1] == 't' && op[2] == 'a' && op[3] == 'n' && op[4] == '\0')
-    {
-        printf("Inverse Tangent = %.2f degrees", atan(a) * 180 / 3.14159265358979323846);
-    }
-    else if(op[0] == 'f' && op[1] == '\0')
-    {
-        if(a < 0 || a != (int)a || a > 20)
+        if (a < 0 || a > 20 || floor(a) != a)
         {
-            printf("Factorial is only supported for integers from 0 to 20!");
+            print_error("Factorial is only supported for integers from 0 to 20.");
         }
         else
         {
-            for(i = 1; i <= (int)a; i++)
-            {
-                fact = fact * i;
-            }
-
-            printf("Factorial = %llu", fact);
+            printf("\n  +------------------------------------------+\n");
+            printf("  |  %-17s : %19llu |\n", "Factorial", factorial((int)a));
+            printf("  +------------------------------------------+\n");
         }
     }
-    else if(op[0] == 'a' && op[1] == '\0')
+    else if (strcmp(op, "a") == 0)
     {
-        printf("Absolute Value = %.2f", fabs(a));
+        print_result("Absolute Value", fabs(a), "");
     }
-    else if(op[0] == 's' && op[1] == '\0')
+    else if (strcmp(op, "s") == 0)
     {
-        printf("Square = %.2f", a * a);
+        print_result("Square", a * a, "");
     }
-    else if(op[0] == 'c' && op[1] == '\0')
+    else if (strcmp(op, "c") == 0)
     {
-        printf("Cube = %.2f", a * a * a);
+        print_result("Cube", a * a * a, "");
     }
     else
     {
-        printf("Enter second number: ");
-        scanf("%f", &b);
-
-        switch(op[0])
-        {
-            case '+':
-                printf("Result = %.2f", a + b);
-                break;
-
-            case '-':
-                printf("Result = %.2f", a - b);
-                break;
-
-            case '*':
-                printf("Result = %.2f", a * b);
-                break;
-
-            case '/':
-                if(b != 0)
-                    printf("Result = %.2f", a / b);
-                else
-                    printf("Cannot divide by zero!");
-                break;
-
-            case '%':
-                if(b != 0)
-                    printf("Percentage = %.2f%%", (a / b) * 100);
-                else
-                    printf("Cannot calculate percentage with zero!");
-                break;
-
-            case 'm':
-                if(b != 0)
-                    printf("Remainder = %.2f", fmod(a, b));
-                else
-                    printf("Cannot calculate remainder with zero!");
-                break;
-
-            case 'p':
-                printf("Power = %.2f", pow(a, b));
-                break;
-
-            default:
-                printf("Invalid operator!");
-        }
+        return 0;
     }
 
+    return 1;
+}
+
+void calculate_binary(const char *op, double a, double b)
+{
+    if (strcmp(op, "+") == 0)
+        print_result("Sum", a + b, "");
+    else if (strcmp(op, "-") == 0)
+        print_result("Difference", a - b, "");
+    else if (strcmp(op, "*") == 0)
+        print_result("Product", a * b, "");
+    else if (strcmp(op, "/") == 0)
+    {
+        if (b != 0) print_result("Quotient", a / b, "");
+        else        print_error("Cannot divide by zero.");
+    }
+    else if (strcmp(op, "%") == 0)
+    {
+        if (b != 0) print_result("Percentage", (a / b) * 100.0, "%");
+        else        print_error("Cannot calculate percentage with zero.");
+    }
+    else if (strcmp(op, "m") == 0)
+    {
+        if (b != 0) print_result("Remainder", fmod(a, b), "");
+        else        print_error("Cannot calculate remainder with zero.");
+    }
+    else if (strcmp(op, "p") == 0)
+    {
+        print_result("Power", pow(a, b), "");
+    }
+}
+
+/* -------------------- Main Program -------------------- */
+
+int main(void)
+{
+    double a, b;
+    char op[8];
+
+    print_menu();
+
+    printf("  Enter first number   : ");
+    if (scanf("%lf", &a) != 1)
+    {
+        print_error("Invalid number entered.");
+        return 1;
+    }
+
+    printf("  Enter operator       : ");
+    if (scanf("%7s", op) != 1)
+    {
+        print_error("Invalid operator entered.");
+        return 1;
+    }
+
+    if (!calculate_unary(op, a))
+    {
+        if (!is_binary_op(op))
+        {
+            print_error("Invalid operator.");
+            return 1;
+        }
+
+        printf("  Enter second number  : ");
+        if (scanf("%lf", &b) != 1)
+        {
+            print_error("Invalid number entered.");
+            return 1;
+        }
+
+        calculate_binary(op, a, b);
+    }
+
+    printf("\n");
     return 0;
 }
