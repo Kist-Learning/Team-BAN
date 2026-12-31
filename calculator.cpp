@@ -1,36 +1,53 @@
 #include <stdio.h>
 #include <math.h>
-#include <string.h>
 
 int main()
 {
     float a, b;
-    char op[3];
+    int i;
+    unsigned long long fact = 1;
+    char op[4];
 
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr): ");
-    scanf("%2s", op);
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f): ");
+    scanf("%3s", op);
 
-    if(strcmp(op, "s") == 0)
-    {
-        printf("Square = %.2f", a * a);
-    }
-    else if(strcmp(op, "c") == 0)
-    {
-        printf("Cube = %.2f", a * a * a);
-    }
-    else if(strcmp(op, "sr") == 0)
+    if(op[0] == 's' && op[1] == 'r')
     {
         if(a >= 0)
             printf("Square Root = %.2f", sqrt(a));
         else
             printf("Cannot calculate square root of a negative number!");
     }
-    else if(strcmp(op, "cr") == 0)
+    else if(op[0] == 'c' && op[1] == 'r')
     {
         printf("Cube Root = %.2f", cbrt(a));
+    }
+    else if(op[0] == 'f' && op[1] == '\0')
+    {
+        if(a < 0 || a != (int)a || a > 20)
+        {
+            printf("Factorial is only supported for integers from 0 to 20!");
+        }
+        else
+        {
+            for(i = 1; i <= (int)a; i++)
+            {
+                fact = fact * i;
+            }
+
+            printf("Factorial = %llu", fact);
+        }
+    }
+    else if(op[0] == 's' && op[1] == '\0')
+    {
+        printf("Square = %.2f", a * a);
+    }
+    else if(op[0] == 'c' && op[1] == '\0')
+    {
+        printf("Cube = %.2f", a * a * a);
     }
     else
     {
