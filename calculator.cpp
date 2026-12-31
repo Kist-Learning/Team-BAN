@@ -11,7 +11,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan): ");
     scanf("%3s", op);
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
@@ -46,6 +46,13 @@ int main()
     else if(op[0] == 'c' && op[1] == 'o' && op[2] == 's' && op[3] == '\0')
     {
         printf("Cosine = %.2f", cos(a * 3.14159265358979323846 / 180));
+    }
+    else if(op[0] == 't' && op[1] == 'a' && op[2] == 'n' && op[3] == '\0')
+    {
+        if(fabs(cos(a * 3.14159265358979323846 / 180)) < 0.000001)
+            printf("Tangent is undefined at this angle!");
+        else
+            printf("Tangent = %.2f", tan(a * 3.14159265358979323846 / 180));
     }
     else if(op[0] == 'f' && op[1] == '\0')
     {
