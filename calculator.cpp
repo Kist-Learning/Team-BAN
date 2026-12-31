@@ -11,7 +11,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a): ");
     scanf("%3s", op);
 
     if(op[0] == 's' && op[1] == 'r')
@@ -40,6 +40,10 @@ int main()
 
             printf("Factorial = %llu", fact);
         }
+    }
+    else if(op[0] == 'a' && op[1] == '\0')
+    {
+        printf("Absolute Value = %.2f", fabs(a));
     }
     else if(op[0] == 's' && op[1] == '\0')
     {
