@@ -1,31 +1,39 @@
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
 
 int main()
 {
     float a, b;
-    char op;
+    char op[3];
 
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p): ");
-    scanf(" %c", &op);
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr): ");
+    scanf("%2s", op);
 
-    if(op == 's')
+    if(strcmp(op, "s") == 0)
     {
         printf("Square = %.2f", a * a);
     }
-    else if(op == 'c')
+    else if(strcmp(op, "c") == 0)
     {
         printf("Cube = %.2f", a * a * a);
+    }
+    else if(strcmp(op, "sr") == 0)
+    {
+        if(a >= 0)
+            printf("Square Root = %.2f", sqrt(a));
+        else
+            printf("Cannot calculate square root of a negative number!");
     }
     else
     {
         printf("Enter second number: ");
         scanf("%f", &b);
 
-        switch(op)
+        switch(op[0])
         {
             case '+':
                 printf("Result = %.2f", a + b);
