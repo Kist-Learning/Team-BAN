@@ -11,19 +11,26 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln): ");
     scanf("%3s", op);
 
-    if(op[0] == 's' && op[1] == 'r')
+    if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
     {
         if(a >= 0)
             printf("Square Root = %.2f", sqrt(a));
         else
             printf("Cannot calculate square root of a negative number!");
     }
-    else if(op[0] == 'c' && op[1] == 'r')
+    else if(op[0] == 'c' && op[1] == 'r' && op[2] == '\0')
     {
         printf("Cube Root = %.2f", cbrt(a));
+    }
+    else if(op[0] == 'l' && op[1] == 'n' && op[2] == '\0')
+    {
+        if(a > 0)
+            printf("Natural Logarithm = %.2f", log(a));
+        else
+            printf("Natural logarithm is only defined for positive numbers!");
     }
     else if(op[0] == 'f' && op[1] == '\0')
     {
