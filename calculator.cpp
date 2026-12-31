@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -30,8 +31,10 @@ double to_degrees(double radians)
 unsigned long long factorial(int n)
 {
     unsigned long long fact = 1;
+
     for (int i = 1; i <= n; i++)
         fact *= i;
+
     return fact;
 }
 
@@ -46,6 +49,7 @@ void add_history(char history[][ENTRY_SIZE], int *count, const char *entry)
     {
         for (int i = 1; i < MAX_HISTORY; i++)
             strcpy(history[i - 1], history[i]);
+
         snprintf(history[MAX_HISTORY - 1], ENTRY_SIZE, "%s", entry);
     }
 }
@@ -94,10 +98,12 @@ void print_history(char history[][ENTRY_SIZE], int count)
 void print_result(const char *label, double value, const char *unit)
 {
     printf("\n  +------------------------------------------+\n");
+
     if (unit && unit[0] != '\0')
         printf("  |  %-17s : %13.2f %-5s |\n", label, value, unit);
     else
         printf("  |  %-17s : %19.2f |\n", label, value);
+
     printf("  +------------------------------------------+\n");
 }
 
@@ -115,12 +121,14 @@ int parse_number(const char *input, double *out, double last_ans, int has_ans)
             print_error("No previous answer yet.");
             return 0;
         }
+
         *out = last_ans;
         return 1;
     }
 
     char *endptr;
     double val = strtod(input, &endptr);
+
     if (endptr == input || *endptr != '\0' || !isfinite(val))
     {
         print_error("Invalid number entered.");
@@ -131,33 +139,74 @@ int parse_number(const char *input, double *out, double last_ans, int has_ans)
     return 1;
 }
 
+/* -------------------- Calculator Menu -------------------- */
+
 void print_menu(void)
 {
     printf("\n");
-    printf("  +==========================================+\n");
-    printf("  |           SCIENTIFIC CALCULATOR          |\n");
-    printf("  +==========================================+\n");
-    printf("  |  BASIC OPERATIONS (2 numbers)            |\n");
-    printf("  |    +    Addition       -    Subtraction  |\n");
-    printf("  |    *    Multiply       /    Division     |\n");
-    printf("  |    %%    Percentage     m    Remainder    |\n");
-    printf("  |    p    Power (a^b)                      |\n");
-    printf("  +------------------------------------------+\n");
-    printf("  |  POWERS, ROOTS & LOGS (1 number)         |\n");
-    printf("  |    s    Square         c    Cube         |\n");
-    printf("  |    sr   Square Root    cr   Cube Root    |\n");
-    printf("  |    ln   Natural Log    log  Log Base 10  |\n");
-    printf("  |    f    Factorial      a    Absolute     |\n");
-    printf("  +------------------------------------------+\n");
-    printf("  |  TRIGONOMETRY - Degrees (1 number)       |\n");
-    printf("  |    sin  Sine           asin Inv. Sine    |\n");
-    printf("  |    cos  Cosine         acos Inv. Cosine  |\n");
-    printf("  |    tan  Tangent        atan Inv. Tangent |\n");
-    printf("  +------------------------------------------+\n");
-    printf("  |  MENU OPTIONS                            |\n");
-    printf("  |    h    View History   clr  Clear Hist.  |\n");
-    printf("  |    ans  Last Answer    q    Exit         |\n");
-    printf("  +==========================================+\n\n");
+    printf("  +==================================================+\n");
+    printf("  |                                                  |\n");
+    printf("  |             SCIENTIFIC CALCULATOR                |\n");
+    printf("  |                                                  |\n");
+    printf("  +==================================================+\n");
+
+    printf("  |                 BASIC OPERATIONS                 |\n");
+    printf("  +==================================================+\n");
+    printf("  |   +       Addition                               |\n");
+    printf("  |   -       Subtraction                            |\n");
+    printf("  |   *       Multiplication                         |\n");
+    printf("  |   /       Division                               |\n");
+    printf("  |   %%      Percentage                             |\n");
+    printf("  |   m       Modulus (Remainder)                    |\n");
+    printf("  |   p       Power (Raise to a Power)               |\n");
+
+    printf("  +--------------------------------------------------+\n");
+    printf("  |               POWERS AND ROOTS                   |\n");
+    printf("  +--------------------------------------------------+\n");
+    printf("  |   s       Square (x^2)                           |\n");
+    printf("  |   c       Cube (x^3)                             |\n");
+    printf("  |   sr      Square Root                            |\n");
+    printf("  |   cr      Cube Root                              |\n");
+    printf("  |   a       Absolute Value                         |\n");
+
+    printf("  +--------------------------------------------------+\n");
+    printf("  |                  LOGARITHMS                      |\n");
+    printf("  +--------------------------------------------------+\n");
+    printf("  |   ln      Natural Logarithm                      |\n");
+    printf("  |   log     Logarithm (Base 10)                    |\n");
+
+    printf("  +--------------------------------------------------+\n");
+    printf("  |                  TRIGONOMETRY                    |\n");
+    printf("  +--------------------------------------------------+\n");
+    printf("  |   sin     Sine                                   |\n");
+    printf("  |   cos     Cosine                                 |\n");
+    printf("  |   tan     Tangent                                |\n");
+    printf("  |   asin    Inverse Sine                           |\n");
+    printf("  |   acos    Inverse Cosine                         |\n");
+    printf("  |   atan    Inverse Tangent                        |\n");
+    printf("  |   NOTE: All angles are in DEGREES.               |\n");
+
+    printf("  +--------------------------------------------------+\n");
+    printf("  |                 OTHER FUNCTIONS                  |\n");
+    printf("  +--------------------------------------------------+\n");
+    printf("  |   f       Factorial                              |\n");
+
+    printf("  +--------------------------------------------------+\n");
+    printf("  |                 CALCULATOR TOOLS                 |\n");
+    printf("  +--------------------------------------------------+\n");
+    printf("  |   ans     Use Previous Answer                    |\n");
+    printf("  |   h       View Calculation History               |\n");
+    printf("  |   clr     Clear Calculation History              |\n");
+    printf("  |   q       Quit Calculator                        |\n");
+
+    printf("  +--------------------------------------------------+\n");
+    printf("  |                    HOW TO USE                    |\n");
+    printf("  +--------------------------------------------------+\n");
+    printf("  |   1. Enter your first number.                     |\n");
+    printf("  |   2. Choose an operator from above.               |\n");
+    printf("  |   3. Enter second number if required.             |\n");
+    printf("  |   4. View your calculation result.                |\n");
+    printf("  +==================================================+\n\n");
 }
 
 /* -------------------- Operation Logic -------------------- */
@@ -170,7 +219,8 @@ int is_binary_op(const char *op)
            strcmp(op, "p") == 0;
 }
 
-/* Returns 1 if op was handled as a unary operation, 0 otherwise */
+/* Unary Operations */
+
 int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE],
                     int *count, double *last_ans, int *has_ans)
 {
@@ -237,6 +287,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE],
     else if (strcmp(op, "tan") == 0)
     {
         double rad = to_radians(a);
+
         if (fabs(cos(rad)) < EPSILON)
             print_error("Tangent is undefined at this angle.");
         else
@@ -287,9 +338,11 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE],
         else
         {
             unsigned long long fact = factorial((int)a);
+
             printf("\n  +------------------------------------------+\n");
             printf("  |  %-17s : %19llu |\n", "Factorial", fact);
             printf("  +------------------------------------------+\n");
+
             snprintf(entry, ENTRY_SIZE, "%d! = %llu", (int)a, fact);
             save_result(history, count, entry, (double)fact, last_ans, has_ans);
         }
@@ -322,6 +375,8 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE],
 
     return 1;
 }
+
+/* Binary Operations */
 
 void calculate_binary(const char *op, double a, double b, char history[][ENTRY_SIZE],
                       int *count, double *last_ans, int *has_ans)
@@ -389,9 +444,15 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
     else if (strcmp(op, "p") == 0)
     {
         res = pow(a, b);
-        print_result("Power", res, "");
-        snprintf(entry, ENTRY_SIZE, "%.2f ^ %.2f = %.2f", a, b, res);
-        save_result(history, count, entry, res, last_ans, has_ans);
+
+        if (isfinite(res))
+        {
+            print_result("Power", res, "");
+            snprintf(entry, ENTRY_SIZE, "%.2f ^ %.2f = %.2f", a, b, res);
+            save_result(history, count, entry, res, last_ans, has_ans);
+        }
+        else
+            print_error("Result is outside the supported range.");
     }
 }
 
@@ -401,10 +462,13 @@ int main(void)
 {
     double a, b;
     double last_ans = 0.0;
+
     int has_ans = 0;
+
     char input[32];
     char op[8];
     char choice = 'y';
+
     char history[MAX_HISTORY][ENTRY_SIZE];
     int history_count = 0;
 
@@ -412,7 +476,8 @@ int main(void)
     {
         print_menu();
 
-        printf("  First (ans/h/clr/q)  : ");
+        printf("  Enter first number or command (ans/h/clr/q): ");
+
         if (scanf("%31s", input) != 1)
             break;
 
@@ -440,12 +505,14 @@ int main(void)
         else
         {
             printf("  Enter operator       : ");
+
             if (scanf("%7s", op) != 1)
             {
                 clear_input_buffer();
                 print_error("Invalid operator entered.");
             }
-            else if (!calculate_unary(op, a, history, &history_count, &last_ans, &has_ans))
+            else if (!calculate_unary(op, a, history, &history_count,
+                                      &last_ans, &has_ans))
             {
                 if (!is_binary_op(op))
                 {
@@ -454,6 +521,7 @@ int main(void)
                 else
                 {
                     printf("  Enter second number  : ");
+
                     if (scanf("%31s", input) != 1)
                     {
                         clear_input_buffer();
@@ -465,7 +533,8 @@ int main(void)
                     }
                     else
                     {
-                        calculate_binary(op, a, b, history, &history_count, &last_ans, &has_ans);
+                        calculate_binary(op, a, b, history, &history_count,
+                                         &last_ans, &has_ans);
                     }
                 }
             }
@@ -474,16 +543,21 @@ int main(void)
         do
         {
             printf("\n  Do another calculation? (y/n): ");
+
             if (scanf(" %c", &choice) != 1)
             {
                 choice = 'n';
                 break;
             }
+
             clear_input_buffer();
-        } while (choice != 'y' && choice != 'Y' && choice != 'n' && choice != 'N');
+
+        } while (choice != 'y' && choice != 'Y' &&
+                 choice != 'n' && choice != 'N');
 
     } while (choice == 'y' || choice == 'Y');
 
     printf("\n  Thank you for using the Scientific Calculator!\n\n");
+
     return 0;
 }
