@@ -11,7 +11,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos, atan): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos, atan, m): ");
     scanf("%4s", op);
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
@@ -131,6 +131,13 @@ int main()
                     printf("Percentage = %.2f%%", (a / b) * 100);
                 else
                     printf("Cannot calculate percentage with zero!");
+                break;
+
+            case 'm':
+                if(b != 0)
+                    printf("Remainder = %.2f", fmod(a, b));
+                else
+                    printf("Cannot calculate remainder with zero!");
                 break;
 
             case 'p':
