@@ -10,7 +10,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr): ");
     scanf("%2s", op);
 
     if(strcmp(op, "s") == 0)
@@ -27,6 +27,10 @@ int main()
             printf("Square Root = %.2f", sqrt(a));
         else
             printf("Cannot calculate square root of a negative number!");
+    }
+    else if(strcmp(op, "cr") == 0)
+    {
+        printf("Cube Root = %.2f", cbrt(a));
     }
     else
     {
