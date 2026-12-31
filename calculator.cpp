@@ -4,10 +4,10 @@
 #include <math.h>
 #include <string.h>
 
-#define PI          3.14159265358979323846
-#define EPSILON     1e-6
+#define PI 3.14159265358979323846
+#define EPSILON 1e-6
 #define MAX_HISTORY 50
-#define ENTRY_SIZE  64
+#define ENTRY_SIZE 64
 
 /* -------------------- Helper Functions -------------------- */
 

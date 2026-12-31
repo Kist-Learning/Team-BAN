@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analog + Digital Clock</title>
+    <style>
+        body {
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #963636);
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: black;
+        }
+
+        .clock-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* Analog Clock */
+        .analog-clock {
+            width: 250px;
+            height: 250px;
+            border: 10px solid #e94560;
+            border-radius: 50%;
+            position: relative;
+            background: #bd0f0f;
+            box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+        }
+
+        .hand {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: 50% 100%;
+            border-radius: 5px;
+        }
+
+        .hour-hand {
+            width: 8px;
+            height: 70px;
+            margin-left: -4px;
+            background: #f1f1f1;
+            z-index: 3;
+        }
+
+        .minute-hand {
+            width: 5px;
+            height: 100px;
+            margin-left: -2.5px;
+            background: #e94560;
+            z-index: 2;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 110px;
+            margin-left: -1px;
+            background: #00ffff;
+            z-index: 4;
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.7);
+        }
+
+        .center-circle {
+            width: 15px;
+            height: 15px;
+            background: #e94560;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            border: 2px solid #00ffff;
+        }
+
+        .number {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #f1f1f1;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Digital Clock */
+        .digital-clock {
+            background: rgba(185, 5, 5, 0.7);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(233, 69, 96, 0.2);
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(228, 21, 56, 0.3);
+        }
+
+        .time {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #f1f1f1, #e94560);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 1.2rem;
+            color: rgba(241, 241, 241, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .ampm {
+            font-size: 1.5rem;
+            color: #e94560;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <!-- Analog Clock -->
+        <div class="analog-clock">
+            <div class="hand hour-hand" id="hourHand"></div>
+            <div class="hand minute-hand" id="minuteHand"></div>
+            <div class="hand second-hand" id="secondHand"></div>
+            <div class="center-circle"></div>
+            
+            <!-- Clock numbers -->
+            <div class="number" style="top: 10%; left: 50%;">12</div>
+            <div class="number" style="top: 15%; left: 75%;">1</div>
+            <div class="number" style="top: 25%; left: 90%;">2</div>
+            <div class="number" style="top: 50%; left: 95%;">3</div>
+            <div class="number" style="top: 75%; left: 90%;">4</div>
+            <div class="number" style="top: 85%; left: 75%;">5</div>
+            <div class="number" style="top: 90%; left: 50%;">6</div>
+            <div class="number" style="top: 85%; left: 25%;">7</div>
+            <div class="number" style="top: 75%; left: 10%;">8</div>
+            <div class="number" style="top: 50%; left: 5%;">9</div>
+            <div class="number" style="top: 25%; left: 10%;">10</div>
+            <div class="number" style="top: 15%; left: 25%;">11</div>
+        </div>
+
+        <!-- Digital Clock -->
+        <div class="digital-clock">
+            <div class="time" id="digitalTime">00:00:00</div>
+            <div class="date" id="digitalDate">Monday, January 1, 2023</div>
+        </div>
+    </div>
+
+    <script>
+        function updateClocks() {
+            const now = new Date();
+            
+            // Analog Clock
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            
+            const hourAngle = (hours * 30) + (minutes * 0.5);
+            const minuteAngle = minutes * 6;
+            const secondAngle = seconds * 6;
+            
+            document.getElementById('hourHand').style.transform = `rotate(${hourAngle}deg)`;
+            document.getElementById('minuteHand').style.transform = `rotate(${minuteAngle}deg)`;
+            document.getElementById('secondHand').style.transform = `rotate(${secondAngle}deg)`;
+            
+            // Digital Clock
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('en-US', dateOptions);
+            
+            document.getElementById('digitalTime').textContent = timeString;
+            document.getElementById('digitalDate').textContent = dateString;
+            
+            requestAnimationFrame(updateClocks);
+        }
+        
+        // Initialize clocks
+        updateClocks();
+    </script>
+</body>
+</html>
