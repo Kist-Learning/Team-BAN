@@ -108,8 +108,8 @@ void print_menu(void)
     printf("  |    cos  Cosine         acos Inv. Cosine  |\n");
     printf("  |    tan  Tangent        atan Inv. Tangent |\n");
     printf("  +------------------------------------------+\n");
-    printf("  |  HISTORY                                 |\n");
-    printf("  |    h    View History                     |\n");
+    printf("  |  MENU OPTIONS                            |\n");
+    printf("  |    h    View History   q    Exit         |\n");
     printf("  +==========================================+\n\n");
 }
 
@@ -361,8 +361,11 @@ int main(void)
     {
         print_menu();
 
-        printf("  First number (or h)  : ");
+        printf("  First number (h/q)   : ");
         if (scanf("%31s", input) != 1)
+            break;
+
+        if (strcmp(input, "q") == 0 || strcmp(input, "Q") == 0)
             break;
 
         if (strcmp(input, "h") == 0 || strcmp(input, "H") == 0)
