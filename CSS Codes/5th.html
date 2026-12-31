@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaurav Shrestha</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+        }
+
+        form {
+            width: 90%;
+            max-width: 400px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px; /* Reduced margin */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        input[type="reset"],
+        input[type="submit"] {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        input[type="reset"]:hover,
+        input[type="submit"]:hover {
+            background-color: #2980b9;
+        }
+
+        /* Adjust spacing for compact layout */
+        .compact {
+            margin-bottom: 5px; /* Reduced spacing */
+        }
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post">
+        <label for="first_name">First Name:</label>
+        <input type="text" id="first_name" name="first_name" class="compact">
+
+        <label for="mid_name">Mid Name:</label>
+        <input type="text" id="mid_name" name="mid_name" class="compact">
+
+        <label for="last_name">Last Name:</label>
+        <input type="text" id="last_name" name="last_name" class="compact">
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" class="compact">
+
+        <p class="compact">Tell us about yourself</p>
+        <p class="compact">Give your introduction</p>
+
+        <p class="compact"><b>Subject:</b></p>
+        <input type="checkbox" id="computer" name="subject" value="Computer">
+        <label for="computer"> Computer</label><br>
+
+        <input type="checkbox" id="english" name="subject" value="English">
+        <label for="english"> English</label><br>
+
+        <p class="compact"><b>Gender:</b></p>
+        <input type="radio" id="male" name="gender" value="Male">
+        <label for="male">Male</label><br>
+
+        <input type="radio" id="female" name="gender" value="Female">
+        <label for="female">Female</label><br>
+
+        <input type="radio" id="other" name="gender" value="Other">
+        <label for="other">Other</label><br>
+
+        <label for="address"><b>Address:</b></label>
+        <select id="address" name="address" class="compact">
+            <option value="Kathmandu">Kathmandu</option>
+            <option value="Pokhara">Pokhara</option>
+            <option value="Lalitpur">Lalitpur</option>
+        </select>
+
+        <br><br>
+        <input type="reset" value="Reset">
+        <input type="submit" value="OK">
+    </form>
+
+</body>
+</html>
