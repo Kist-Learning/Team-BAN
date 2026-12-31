@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 
 int main()
@@ -9,42 +8,49 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%): ");
+    printf("Enter operator (+, -, *, /, %%, s): ");
     scanf(" %c", &op);
 
-    printf("Enter second number: ");
-    scanf("%f", &b);
-
-    switch(op)
+    if(op == 's')
     {
-        case '+':
-            printf("Result = %.2f", a + b);
-            break;
+        printf("Square = %.2f", a * a);
+    }
+    else
+    {
+        printf("Enter second number: ");
+        scanf("%f", &b);
 
-        case '-':
-            printf("Result = %.2f", a - b);
-            break;
+        switch(op)
+        {
+            case '+':
+                printf("Result = %.2f", a + b);
+                break;
 
-        case '*':
-            printf("Result = %.2f", a * b);
-            break;
+            case '-':
+                printf("Result = %.2f", a - b);
+                break;
 
-        case '/':
-            if(b != 0)
-                printf("Result = %.2f", a / b);
-            else
-                printf("Cannot divide by zero!");
-            break;
+            case '*':
+                printf("Result = %.2f", a * b);
+                break;
 
-        case '%':
-            if(b != 0)
-                printf("Percentage = %.2f%%", (a / b) * 100);
-            else
-                printf("Cannot calculate percentage with zero!");
-            break;
+            case '/':
+                if(b != 0)
+                    printf("Result = %.2f", a / b);
+                else
+                    printf("Cannot divide by zero!");
+                break;
 
-        default:
-            printf("Invalid operator!");
+            case '%':
+                if(b != 0)
+                    printf("Percentage = %.2f%%", (a / b) * 100);
+                else
+                    printf("Cannot calculate percentage with zero!");
+                break;
+
+            default:
+                printf("Invalid operator!");
+        }
     }
 
     return 0;
