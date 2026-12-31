@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Keyframes and Animations</title>
+</head>
+<style>
+    .container {
+        background-color: grey;
+        height: 1000px;
+        animation-name: harry1;
+        animation-duration: 4s;
+        z-index: -2;
+
+    }
+
+    .box {
+        position: bottom;
+        margin: auto;
+        float: auto;
+        background-color: black;
+        width: 250px;
+        height: 250px;
+        border-radius: 250px;
+        text-align: center;
+        position: relative;
+        /* animation-name: harry1; */
+        animation-name: harry2;
+        animation-duration: 4s;
+        animation-iteration-count: infinite;
+        /* animation-fill-mode: alternate; */
+        animation-timing-function: ease-out; 
+        /* animation-delay: 3s; */
+        /* animation-direction: reverse;  */
+
+        /* These properties can be set using this shorthand */
+        /* animation: animation-name animation-duration animation-timing-function animation-delay animation-iteration-count animation-fill-mode; */
+        /* animation: harry 5s ease-in 1s 12 backwards; */
+
+        
+
+
+    }
+    .box1{
+        float: right;
+        background-image: url('japanese_ogre.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-color: rgba(0, 0, 0, 0);
+        display: flex;
+        height: 200px;
+        width: 200px;
+        
+        justify-content: center;
+        align-items: center;
+        transition: all 1s ease-in-out .3s;
+       
+
+         
+    }
+    .box1:hover{
+        background-image: url('japanese_ogre.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-color: rgba(0, 0, 0, 0);
+        height: 400px;
+        width: 400px;
+        border-radius: 400px;
+        font-size: 45px;
+
+    }
+
+    @keyframes harry2 {
+        
+        0%{
+            top:0px;
+            left:0px;
+            background-color: red;
+        }
+        25%{
+            top: 300px;
+            left: 0px;
+            background-color: white;
+            border-radius: 30px;
+            
+        }
+        50%{
+            top: 300px;
+            left: 400px;
+            background-color: Grey;
+            border-radius: 250px;
+            border-style: solid;
+            border-width: 2px;
+            border-color: black;
+            border-style: dashed;
+            background-color: grey;
+            
+        }
+        75%{
+            top: 0px;
+            left: 400px;
+            background-color: aqua;
+            border-radius: 30px;
+            
+        }
+        100%{
+            top: 0px;
+            left: 0px;
+            background-color: red;
+        }
+        
+        
+    }
+    @keyframes harry1 {
+        from {
+            width: 200px;
+        }
+
+        to {
+            width: 1400px;
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="box">
+            This is a box
+        </div>
+        <div class="box1">
+            Hover For Effect
+        </div>
+    </div>
+</body>
+
+</html>
