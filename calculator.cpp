@@ -6,13 +6,18 @@ int main()
     float a, b;
     int i;
     unsigned long long fact = 1;
-    char op[4];
+    char op[5];
 
     printf("Enter first number: ");
     scanf("%f", &a);
 
+<<<<<<< HEAD
     printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos): ");
     scanf("%3s", op);
+=======
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos): ");
+    scanf("%4s", op);
+>>>>>>> b211d74735bb675b378d8ae9257ef75d5b197301
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
     {
@@ -47,6 +52,30 @@ int main()
     {
         printf("Cosine = %.2f", cos(a * 3.14159265358979323846 / 180));
     }
+<<<<<<< HEAD
+=======
+    else if(op[0] == 't' && op[1] == 'a' && op[2] == 'n' && op[3] == '\0')
+    {
+        if(fabs(cos(a * 3.14159265358979323846 / 180)) < 0.000001)
+            printf("Tangent is undefined at this angle!");
+        else
+            printf("Tangent = %.2f", tan(a * 3.14159265358979323846 / 180));
+    }
+    else if(op[0] == 'a' && op[1] == 's' && op[2] == 'i' && op[3] == 'n' && op[4] == '\0')
+    {
+        if(a >= -1 && a <= 1)
+            printf("Inverse Sine = %.2f degrees", asin(a) * 180 / 3.14159265358979323846);
+        else
+            printf("Inverse sine input must be between -1 and 1!");
+    }
+    else if(op[0] == 'a' && op[1] == 'c' && op[2] == 'o' && op[3] == 's' && op[4] == '\0')
+    {
+        if(a >= -1 && a <= 1)
+            printf("Inverse Cosine = %.2f degrees", acos(a) * 180 / 3.14159265358979323846);
+        else
+            printf("Inverse cosine input must be between -1 and 1!");
+    }
+>>>>>>> b211d74735bb675b378d8ae9257ef75d5b197301
     else if(op[0] == 'f' && op[1] == '\0')
     {
         if(a < 0 || a != (int)a || a > 20)
