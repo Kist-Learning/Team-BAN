@@ -11,13 +11,8 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-<<<<<<< HEAD
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos): ");
-    scanf("%3s", op);
-=======
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos, atan): ");
     scanf("%4s", op);
->>>>>>> b211d74735bb675b378d8ae9257ef75d5b197301
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
     {
@@ -52,8 +47,6 @@ int main()
     {
         printf("Cosine = %.2f", cos(a * 3.14159265358979323846 / 180));
     }
-<<<<<<< HEAD
-=======
     else if(op[0] == 't' && op[1] == 'a' && op[2] == 'n' && op[3] == '\0')
     {
         if(fabs(cos(a * 3.14159265358979323846 / 180)) < 0.000001)
@@ -75,7 +68,10 @@ int main()
         else
             printf("Inverse cosine input must be between -1 and 1!");
     }
->>>>>>> b211d74735bb675b378d8ae9257ef75d5b197301
+    else if(op[0] == 'a' && op[1] == 't' && op[2] == 'a' && op[3] == 'n' && op[4] == '\0')
+    {
+        printf("Inverse Tangent = %.2f degrees", atan(a) * 180 / 3.14159265358979323846);
+    }
     else if(op[0] == 'f' && op[1] == '\0')
     {
         if(a < 0 || a != (int)a || a > 20)
