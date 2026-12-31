@@ -11,7 +11,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin, cos, tan, asin, acos): ");
     scanf("%4s", op);
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
@@ -60,6 +60,13 @@ int main()
             printf("Inverse Sine = %.2f degrees", asin(a) * 180 / 3.14159265358979323846);
         else
             printf("Inverse sine input must be between -1 and 1!");
+    }
+    else if(op[0] == 'a' && op[1] == 'c' && op[2] == 'o' && op[3] == 's' && op[4] == '\0')
+    {
+        if(a >= -1 && a <= 1)
+            printf("Inverse Cosine = %.2f degrees", acos(a) * 180 / 3.14159265358979323846);
+        else
+            printf("Inverse cosine input must be between -1 and 1!");
     }
     else if(op[0] == 'f' && op[1] == '\0')
     {
