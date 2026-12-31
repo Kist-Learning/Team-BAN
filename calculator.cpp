@@ -50,6 +50,14 @@ void add_history(char history[][ENTRY_SIZE], int *count, const char *entry)
     }
 }
 
+void save_result(char history[][ENTRY_SIZE], int *count, const char *entry,
+                 double value, double *last_ans, int *has_ans)
+{
+    add_history(history, count, entry);
+    *last_ans = value;
+    *has_ans = 1;
+}
+
 void print_history(char history[][ENTRY_SIZE], int count)
 {
     printf("\n");
@@ -85,6 +93,31 @@ void print_error(const char *message)
     printf("\n  [!] Error: %s\n", message);
 }
 
+int parse_number(const char *input, double *out, double last_ans, int has_ans)
+{
+    if (strcmp(input, "ans") == 0 || strcmp(input, "ANS") == 0)
+    {
+        if (!has_ans)
+        {
+            print_error("No previous answer yet.");
+            return 0;
+        }
+        *out = last_ans;
+        return 1;
+    }
+
+    char *endptr;
+    double val = strtod(input, &endptr);
+    if (endptr == input || *endptr != '\0' || !isfinite(val))
+    {
+        print_error("Invalid number entered.");
+        return 0;
+    }
+
+    *out = val;
+    return 1;
+}
+
 void print_menu(void)
 {
     printf("\n");
@@ -110,6 +143,7 @@ void print_menu(void)
     printf("  +------------------------------------------+\n");
     printf("  |  MENU OPTIONS                            |\n");
     printf("  |    h    View History   q    Exit         |\n");
+    printf("  |    ans  Use Last Answer                  |\n");
     printf("  +==========================================+\n\n");
 }
 
@@ -124,7 +158,8 @@ int is_binary_op(const char *op)
 }
 
 /* Returns 1 if op was handled as a unary operation, 0 otherwise */
-int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *count)
+int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE],
+                    int *count, double *last_ans, int *has_ans)
 {
     char entry[ENTRY_SIZE];
     double res;
@@ -136,7 +171,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             res = sqrt(a);
             print_result("Square Root", res, "");
             snprintf(entry, ENTRY_SIZE, "sqrt(%.2f) = %.2f", a, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Cannot calculate square root of a negative number.");
@@ -146,7 +181,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
         res = cbrt(a);
         print_result("Cube Root", res, "");
         snprintf(entry, ENTRY_SIZE, "cbrt(%.2f) = %.2f", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "ln") == 0)
     {
@@ -155,7 +190,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             res = log(a);
             print_result("Natural Log", res, "");
             snprintf(entry, ENTRY_SIZE, "ln(%.2f) = %.2f", a, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Natural logarithm is only defined for positive numbers.");
@@ -167,7 +202,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             res = log10(a);
             print_result("Log Base 10", res, "");
             snprintf(entry, ENTRY_SIZE, "log10(%.2f) = %.2f", a, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Logarithm is only defined for positive numbers.");
@@ -177,14 +212,14 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
         res = sin(to_radians(a));
         print_result("Sine", res, "");
         snprintf(entry, ENTRY_SIZE, "sin(%.2f deg) = %.2f", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "cos") == 0)
     {
         res = cos(to_radians(a));
         print_result("Cosine", res, "");
         snprintf(entry, ENTRY_SIZE, "cos(%.2f deg) = %.2f", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "tan") == 0)
     {
@@ -196,7 +231,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             res = tan(rad);
             print_result("Tangent", res, "");
             snprintf(entry, ENTRY_SIZE, "tan(%.2f deg) = %.2f", a, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
     }
     else if (strcmp(op, "asin") == 0)
@@ -206,7 +241,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             res = to_degrees(asin(a));
             print_result("Inverse Sine", res, "deg");
             snprintf(entry, ENTRY_SIZE, "asin(%.2f) = %.2f deg", a, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Inverse sine input must be between -1 and 1.");
@@ -218,7 +253,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             res = to_degrees(acos(a));
             print_result("Inverse Cosine", res, "deg");
             snprintf(entry, ENTRY_SIZE, "acos(%.2f) = %.2f deg", a, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Inverse cosine input must be between -1 and 1.");
@@ -228,7 +263,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
         res = to_degrees(atan(a));
         print_result("Inverse Tangent", res, "deg");
         snprintf(entry, ENTRY_SIZE, "atan(%.2f) = %.2f deg", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "f") == 0)
     {
@@ -243,7 +278,7 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
             printf("  |  %-17s : %19llu |\n", "Factorial", fact);
             printf("  +------------------------------------------+\n");
             snprintf(entry, ENTRY_SIZE, "%d! = %llu", (int)a, fact);
-            add_history(history, count, entry);
+            save_result(history, count, entry, (double)fact, last_ans, has_ans);
         }
     }
     else if (strcmp(op, "a") == 0)
@@ -251,21 +286,21 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
         res = fabs(a);
         print_result("Absolute Value", res, "");
         snprintf(entry, ENTRY_SIZE, "|%.2f| = %.2f", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "s") == 0)
     {
         res = a * a;
         print_result("Square", res, "");
         snprintf(entry, ENTRY_SIZE, "(%.2f)^2 = %.2f", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "c") == 0)
     {
         res = a * a * a;
         print_result("Cube", res, "");
         snprintf(entry, ENTRY_SIZE, "(%.2f)^3 = %.2f", a, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else
     {
@@ -275,7 +310,8 @@ int calculate_unary(const char *op, double a, char history[][ENTRY_SIZE], int *c
     return 1;
 }
 
-void calculate_binary(const char *op, double a, double b, char history[][ENTRY_SIZE], int *count)
+void calculate_binary(const char *op, double a, double b, char history[][ENTRY_SIZE],
+                      int *count, double *last_ans, int *has_ans)
 {
     char entry[ENTRY_SIZE];
     double res;
@@ -285,21 +321,21 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
         res = a + b;
         print_result("Sum", res, "");
         snprintf(entry, ENTRY_SIZE, "%.2f + %.2f = %.2f", a, b, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "-") == 0)
     {
         res = a - b;
         print_result("Difference", res, "");
         snprintf(entry, ENTRY_SIZE, "%.2f - %.2f = %.2f", a, b, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "*") == 0)
     {
         res = a * b;
         print_result("Product", res, "");
         snprintf(entry, ENTRY_SIZE, "%.2f * %.2f = %.2f", a, b, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
     else if (strcmp(op, "/") == 0)
     {
@@ -308,7 +344,7 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
             res = a / b;
             print_result("Quotient", res, "");
             snprintf(entry, ENTRY_SIZE, "%.2f / %.2f = %.2f", a, b, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Cannot divide by zero.");
@@ -320,7 +356,7 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
             res = (a / b) * 100.0;
             print_result("Percentage", res, "%");
             snprintf(entry, ENTRY_SIZE, "%.2f / %.2f = %.2f%%", a, b, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Cannot calculate percentage with zero.");
@@ -332,7 +368,7 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
             res = fmod(a, b);
             print_result("Remainder", res, "");
             snprintf(entry, ENTRY_SIZE, "%.2f mod %.2f = %.2f", a, b, res);
-            add_history(history, count, entry);
+            save_result(history, count, entry, res, last_ans, has_ans);
         }
         else
             print_error("Cannot calculate remainder with zero.");
@@ -342,7 +378,7 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
         res = pow(a, b);
         print_result("Power", res, "");
         snprintf(entry, ENTRY_SIZE, "%.2f ^ %.2f = %.2f", a, b, res);
-        add_history(history, count, entry);
+        save_result(history, count, entry, res, last_ans, has_ans);
     }
 }
 
@@ -351,6 +387,8 @@ void calculate_binary(const char *op, double a, double b, char history[][ENTRY_S
 int main(void)
 {
     double a, b;
+    double last_ans = 0.0;
+    int has_ans = 0;
     char input[32];
     char op[8];
     char choice = 'y';
@@ -361,7 +399,7 @@ int main(void)
     {
         print_menu();
 
-        printf("  First number (h/q)   : ");
+        printf("  First (ans/h/q)      : ");
         if (scanf("%31s", input) != 1)
             break;
 
@@ -375,12 +413,9 @@ int main(void)
             continue;
         }
 
-        char *endptr;
-        a = strtod(input, &endptr);
-        if (endptr == input || *endptr != '\0' || !isfinite(a))
+        if (!parse_number(input, &a, last_ans, has_ans))
         {
             clear_input_buffer();
-            print_error("Invalid number entered.");
         }
         else
         {
@@ -390,7 +425,7 @@ int main(void)
                 clear_input_buffer();
                 print_error("Invalid operator entered.");
             }
-            else if (!calculate_unary(op, a, history, &history_count))
+            else if (!calculate_unary(op, a, history, &history_count, &last_ans, &has_ans))
             {
                 if (!is_binary_op(op))
                 {
@@ -399,14 +434,18 @@ int main(void)
                 else
                 {
                     printf("  Enter second number  : ");
-                    if (scanf("%lf", &b) != 1 || !isfinite(b))
+                    if (scanf("%31s", input) != 1)
                     {
                         clear_input_buffer();
                         print_error("Invalid number entered.");
                     }
+                    else if (!parse_number(input, &b, last_ans, has_ans))
+                    {
+                        clear_input_buffer();
+                    }
                     else
                     {
-                        calculate_binary(op, a, b, history, &history_count);
+                        calculate_binary(op, a, b, history, &history_count, &last_ans, &has_ans);
                     }
                 }
             }
