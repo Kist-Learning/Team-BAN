@@ -50,6 +50,19 @@ void add_history(char history[][ENTRY_SIZE], int *count, const char *entry)
     }
 }
 
+void clear_history(int *count)
+{
+    if (*count == 0)
+    {
+        printf("\n  [*] History is already empty.\n");
+    }
+    else
+    {
+        *count = 0;
+        printf("\n  [*] Calculation history cleared.\n");
+    }
+}
+
 void save_result(char history[][ENTRY_SIZE], int *count, const char *entry,
                  double value, double *last_ans, int *has_ans)
 {
@@ -142,8 +155,8 @@ void print_menu(void)
     printf("  |    tan  Tangent        atan Inv. Tangent |\n");
     printf("  +------------------------------------------+\n");
     printf("  |  MENU OPTIONS                            |\n");
-    printf("  |    h    View History   q    Exit         |\n");
-    printf("  |    ans  Use Last Answer                  |\n");
+    printf("  |    h    View History   clr  Clear Hist.  |\n");
+    printf("  |    ans  Last Answer    q    Exit         |\n");
     printf("  +==========================================+\n\n");
 }
 
@@ -399,7 +412,7 @@ int main(void)
     {
         print_menu();
 
-        printf("  First (ans/h/q)      : ");
+        printf("  First (ans/h/clr/q)  : ");
         if (scanf("%31s", input) != 1)
             break;
 
@@ -410,6 +423,13 @@ int main(void)
         {
             clear_input_buffer();
             print_history(history, history_count);
+            continue;
+        }
+
+        if (strcmp(input, "clr") == 0 || strcmp(input, "CLR") == 0)
+        {
+            clear_input_buffer();
+            clear_history(&history_count);
             continue;
         }
 
