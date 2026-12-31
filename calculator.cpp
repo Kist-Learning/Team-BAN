@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 
 int main()
 {
@@ -8,7 +9,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p): ");
     scanf(" %c", &op);
 
     if(op == 's')
@@ -50,6 +51,10 @@ int main()
                     printf("Percentage = %.2f%%", (a / b) * 100);
                 else
                     printf("Cannot calculate percentage with zero!");
+                break;
+
+            case 'p':
+                printf("Power = %.2f", pow(a, b));
                 break;
 
             default:
