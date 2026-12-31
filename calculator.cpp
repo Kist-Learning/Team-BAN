@@ -8,12 +8,16 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s): ");
+    printf("Enter operator (+, -, *, /, %%, s, c): ");
     scanf(" %c", &op);
 
     if(op == 's')
     {
         printf("Square = %.2f", a * a);
+    }
+    else if(op == 'c')
+    {
+        printf("Cube = %.2f", a * a * a);
     }
     else
     {
