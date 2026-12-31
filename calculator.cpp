@@ -1,26 +1,64 @@
 #include <stdio.h>
+#include <math.h>
 
 int main()
 {
     float a, b;
-    char op;
+    int i;
+    unsigned long long fact = 1;
+    char op[4];
 
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s): ");
-    scanf(" %c", &op);
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a): ");
+    scanf("%3s", op);
 
-    if(op == 's')
+    if(op[0] == 's' && op[1] == 'r')
+    {
+        if(a >= 0)
+            printf("Square Root = %.2f", sqrt(a));
+        else
+            printf("Cannot calculate square root of a negative number!");
+    }
+    else if(op[0] == 'c' && op[1] == 'r')
+    {
+        printf("Cube Root = %.2f", cbrt(a));
+    }
+    else if(op[0] == 'f' && op[1] == '\0')
+    {
+        if(a < 0 || a != (int)a || a > 20)
+        {
+            printf("Factorial is only supported for integers from 0 to 20!");
+        }
+        else
+        {
+            for(i = 1; i <= (int)a; i++)
+            {
+                fact = fact * i;
+            }
+
+            printf("Factorial = %llu", fact);
+        }
+    }
+    else if(op[0] == 'a' && op[1] == '\0')
+    {
+        printf("Absolute Value = %.2f", fabs(a));
+    }
+    else if(op[0] == 's' && op[1] == '\0')
     {
         printf("Square = %.2f", a * a);
+    }
+    else if(op[0] == 'c' && op[1] == '\0')
+    {
+        printf("Cube = %.2f", a * a * a);
     }
     else
     {
         printf("Enter second number: ");
         scanf("%f", &b);
 
-        switch(op)
+        switch(op[0])
         {
             case '+':
                 printf("Result = %.2f", a + b);
@@ -46,6 +84,10 @@ int main()
                     printf("Percentage = %.2f%%", (a / b) * 100);
                 else
                     printf("Cannot calculate percentage with zero!");
+                break;
+
+            case 'p':
+                printf("Power = %.2f", pow(a, b));
                 break;
 
             default:
