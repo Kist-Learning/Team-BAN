@@ -7,6 +7,13 @@
 
 /* -------------------- Helper Functions -------------------- */
 
+void clear_input_buffer(void)
+{
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 double to_radians(double degrees)
 {
     return degrees * (PI / 180.0);
@@ -37,7 +44,7 @@ void print_result(const char *label, double value, const char *unit)
 
 void print_error(const char *message)
 {
-    printf("\n  [!] Error: %s\n\n", message);
+    printf("\n  [!] Error: %s\n", message);
 }
 
 void print_menu(void)
@@ -195,41 +202,61 @@ int main(void)
 {
     double a, b;
     char op[8];
+    char choice;
 
-    print_menu();
-
-    printf("  Enter first number   : ");
-    if (scanf("%lf", &a) != 1)
+    do
     {
-        print_error("Invalid number entered.");
-        return 1;
-    }
+        print_menu();
 
-    printf("  Enter operator       : ");
-    if (scanf("%7s", op) != 1)
-    {
-        print_error("Invalid operator entered.");
-        return 1;
-    }
-
-    if (!calculate_unary(op, a))
-    {
-        if (!is_binary_op(op))
+        printf("  Enter first number   : ");
+        if (scanf("%lf", &a) != 1)
         {
-            print_error("Invalid operator.");
-            return 1;
-        }
-
-        printf("  Enter second number  : ");
-        if (scanf("%lf", &b) != 1)
-        {
+            clear_input_buffer();
             print_error("Invalid number entered.");
-            return 1;
+        }
+        else
+        {
+            printf("  Enter operator       : ");
+            if (scanf("%7s", op) != 1)
+            {
+                clear_input_buffer();
+                print_error("Invalid operator entered.");
+            }
+            else if (!calculate_unary(op, a))
+            {
+                if (!is_binary_op(op))
+                {
+                    print_error("Invalid operator.");
+                }
+                else
+                {
+                    printf("  Enter second number  : ");
+                    if (scanf("%lf", &b) != 1)
+                    {
+                        clear_input_buffer();
+                        print_error("Invalid number entered.");
+                    }
+                    else
+                    {
+                        calculate_binary(op, a, b);
+                    }
+                }
+            }
         }
 
-        calculate_binary(op, a, b);
-    }
+        do
+        {
+            printf("\n  Do another calculation? (y/n): ");
+            if (scanf(" %c", &choice) != 1)
+            {
+                choice = 'n';
+                break;
+            }
+            clear_input_buffer();
+        } while (choice != 'y' && choice != 'Y' && choice != 'n' && choice != 'N');
 
-    printf("\n");
+    } while (choice == 'y' || choice == 'Y');
+
+    printf("\n  Thank you for using the Scientific Calculator!\n\n");
     return 0;
 }
