@@ -11,7 +11,7 @@ int main()
     printf("Enter first number: ");
     scanf("%f", &a);
 
-    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log): ");
+    printf("Enter operator (+, -, *, /, %%, s, c, p, sr, cr, f, a, ln, log, sin): ");
     scanf("%3s", op);
 
     if(op[0] == 's' && op[1] == 'r' && op[2] == '\0')
@@ -38,6 +38,10 @@ int main()
             printf("Logarithm Base 10 = %.2f", log10(a));
         else
             printf("Logarithm is only defined for positive numbers!");
+    }
+    else if(op[0] == 's' && op[1] == 'i' && op[2] == 'n' && op[3] == '\0')
+    {
+        printf("Sine = %.2f", sin(a * 3.14159265358979323846 / 180));
     }
     else if(op[0] == 'f' && op[1] == '\0')
     {
