@@ -9,13 +9,13 @@ while x<=num:
     math=int(input("Enter math Marks:"))
     social=int(input("Enter social Marks:"))
     computer=int(input("Enter computer Marks:"))
-    percent=nep+eng+math+social
-    student_marks.append(percent)
+    total=nep+eng+math+social+computer
+    student_marks.append(total)
     x+=1
 
 for total in student_marks:
     print("Total marks",percent)
-    percentage =(percent/500)*100
+    percentage =(total/500)*100
     print("percentage",percentage)
     if percentage>=90:
         print("grade A+")
@@ -39,6 +39,6 @@ for total in student_marks:
         print("grade D")
 
     else:
-         print("fail")
+       print("NG")
 
    
